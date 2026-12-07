@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen del curso Análisis de Datos · Miguel Torero</title>
+<meta name="description" content="Resumen integrador del curso Análisis de Datos (UTP): Python, Google Colab, Excel, Looker Studio, Power BI y desarrollo web con GitHub Pages.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<style>
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#16202e; --muted:#5b6678; --line:#e3e7ef;
+  --brand:#d6203a; --brand-dark:#a8162c; --navy:#183153; --accent:#2a6fdb; --ok:#1f9d6b;
+  --code-bg:#0f1a2b; --code-ink:#e6edf7; --shadow:0 6px 24px rgba(24,49,83,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1420; --surface:#152033; --ink:#e8eef8; --muted:#9aa8bf; --line:#25324a;
+         --brand:#ff4560; --brand-dark:#ff6b81; --navy:#9ec1ff; --accent:#6aa5ff; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* Header */
+header.hero{background:linear-gradient(135deg,#183153 0%,#0f2038 60%,#7d1226 140%);color:#fff;padding:56px 0 64px}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:16px 0 10px}
+.hero p{max-width:640px;color:#d5def0;margin:0 0 20px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.92rem;color:#c3cfe6}
+.meta b{color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid transparent}
+.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-dark)}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}.btn.ghost:hover{background:rgba(255,255,255,.1)}
+/* Nav */
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.88rem;padding:6px 12px;border-radius:8px;font-weight:600}
+nav.top a:hover,nav.top a.active{background:var(--bg);color:var(--brand)}
+/* Sections */
+section{padding:44px 0 8px}
+.eyebrow{color:var(--brand);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:4px 0 6px;color:var(--navy)}
+.lead{color:var(--muted);margin:0 0 20px;max-width:720px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.82rem;color:var(--ink)}
+h3{font-size:1rem;margin:0 0 6px;color:var(--ink)}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:16px 0 6px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;margin-right:10px}
+.unit-head{display:flex;align-items:center;margin-bottom:8px}
+.unit-head h2{margin:0}
+pre{background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.out{margin-top:8px;border-left:3px solid var(--ok);padding:6px 12px;background:var(--bg);border-radius:0 8px 8px 0;font-size:.9rem}
+.out b{color:var(--ok)}
+.k{color:#ff9d7a}.s{color:#9be28c}.c{color:#7d8fae}.f{color:#7cc4ff}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.kpi strong{font-size:1.35rem}
+.kpi.in strong{color:var(--ok)}.kpi.eg strong{color:var(--brand)}.kpi.sv strong{color:var(--accent)}
+/* Bars */
+.bars{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:.85rem}
+.bar-track{background:var(--bg);border-radius:6px;height:14px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--navy));border-radius:6px;width:0;transition:width .9s ease}
+.bar-row span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar-row{grid-template-columns:110px 1fr 56px;font-size:.78rem}}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gallery button{border:1px solid var(--line);padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--surface)}
+.gallery img{width:100%;display:block}
+dialog{border:none;border-radius:14px;padding:0;max-width:min(94vw,1100px);background:#000}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{display:block;width:100%;height:auto}
+dialog form{position:absolute;top:8px;right:8px}
+dialog form button{background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+/* Downloads */
+.dl{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.dl a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.dl a:hover{border-color:var(--brand)}
+.dl b{display:block;color:var(--navy)}.dl span{font-size:.85rem;color:var(--muted)}
+blockquote{margin:0;padding:6px 0 6px 18px;border-left:4px solid var(--brand);font-size:1.02rem}
+footer{margin-top:56px;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar-fill{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Resumen integrador · 2026</span>
+    <h1>De los datos a las decisiones</h1>
+    <p>Síntesis de lo aprendido en el curso <b>Análisis de Datos</b>: desde las primeras líneas en Python hasta publicar un proyecto propio en GitHub Pages.</p>
+    <div class="meta">
+      <span><b>Estudiante:</b> Miguel Angel Torero Condori</span>
+      <span><b>Curso:</b> Análisis de Datos</span>
+      <span><b>Profesor:</b> Jhon Edward Requejo Mejia</span>
+      <span><b>Universidad Tecnológica del Perú</b></span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#unidades">Ver las 6 unidades</a>
+      <a class="btn ghost" href="Resumen_Curso_Torero_Miguel.pdf">Descargar resumen en PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="top" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#u1">1 · Python</a>
+    <a href="#u2">2 · Colab</a>
+    <a href="#u3">3 · Excel</a>
+    <a href="#u4">4 · Looker Studio</a>
+    <a href="#u5">5 · Power BI</a>
+    <a href="#u6">6 · Web y GitHub</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#conclusion">Conclusión</a>
+  </div>
+</nav>
+
+<main class="wrap" id="unidades">
+
+  <!-- Ruta -->
+  <section style="padding-top:36px">
+    <div class="card">
+      <div class="eyebrow">Ruta del curso</div>
+      <h2>Un recorrido en seis pasos</h2>
+      <p class="lead" style="margin-bottom:0">Primero aprendí a programar y a trabajar en la nube; luego a ordenar y graficar datos; después a construir tableros interactivos; y al final integré todo en un producto web que cualquiera puede abrir con un enlace.</p>
+      <ul class="chips" style="margin-top:14px">
+        <li>Python</li><li>Google Colab</li><li>pandas</li><li>Excel</li><li>Looker Studio</li><li>Power BI · DAX</li><li>HTML5 · CSS</li><li>IA como apoyo</li><li>GitHub · GitHub Pages</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- U1 -->
+  <section id="u1">
+    <div class="unit-head"><span class="num">1</span><h2>Introducción a Python y funciones básicas</h2></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Conceptos clave</h3>
+        <p>Python permite automatizar tareas y trabajar con información. Se practicaron variables, tipos de datos, operadores, condicionales y ciclos. Las funciones agrupan instrucciones para reutilizarlas y dejan el código más ordenado.</p>
+        <div class="label">Herramientas</div>
+        <ul class="chips"><li>Python</li><li>Entorno de programación</li><li>print()</li><li>len()</li><li>sum()</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ejemplo de aplicación</h3>
+<pre><code><span class="k">def</span> <span class="f">total</span>(precio, cantidad):
+    <span class="k">return</span> precio * cantidad
+
+<span class="f">print</span>(total(<span class="s">12</span>, <span class="s">3</span>))</code></pre>
+        <div class="out"><b>Resultado:</b> 36</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U2 -->
+  <section id="u2">
+    <div class="unit-head"><span class="num">2</span><h2>Google Colab</h2></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Conceptos clave</h3>
+        <p>Colab es un entorno en línea para ejecutar notebooks de Python desde el navegador, sin instalar nada. Combina texto explicativo, código y resultados en un mismo documento, y se ejecuta por celdas.</p>
+        <div class="label">Herramientas</div>
+        <ul class="chips"><li>Google Colab</li><li>Notebooks</li><li>pandas</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ejemplo de aplicación</h3>
+<pre><code><span class="k">import</span> pandas <span class="k">as</span> pd
+
+datos = pd.<span class="f">read_excel</span>(<span class="s">'ventas.xlsx'</span>)
+datos.<span class="f">head</span>()</code></pre>
+        <div class="out"><b>Resultado:</b> carga una hoja de Excel y muestra sus primeras filas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U3 -->
+  <section id="u3">
+    <div class="unit-head"><span class="num">3</span><h2>Excel como fuente de datos y gráficos</h2></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Conceptos clave</h3>
+        <p>Los datos se organizan en filas y columnas. Antes de graficar conviene revisar encabezados, tipos de datos, valores vacíos y duplicados. Los gráficos convierten datos en información visual: comparan categorías, muestran tendencias y detectan variaciones.</p>
+        <div class="label">Herramientas</div>
+        <ul class="chips"><li>Microsoft Excel</li><li>Tablas</li><li>Filtros</li><li>Fórmulas</li><li>Gráficos</li><li>Tabla dinámica</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ejemplo: gastos por categoría</h3>
+        <p style="margin:0 0 12px;font-size:.88rem;color:var(--muted)">Datos de mi hoja <i>Movimientos</i> (enero–octubre 2026, en soles).</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U4 -->
+  <section id="u4">
+    <div class="unit-head"><span class="num">4</span><h2>Looker Studio</h2></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Conceptos clave</h3>
+        <p>Looker Studio crea informes y paneles interactivos a partir de distintas fuentes. Se conectan los datos, se eligen dimensiones y métricas, y se añaden gráficos, filtros y tarjetas de indicadores. Su valor está en consultar y comunicar resultados.</p>
+        <div class="label">Herramientas</div>
+        <ul class="chips"><li>Looker Studio</li><li>Conectores</li><li>Tarjetas KPI</li><li>Series temporales</li><li>Filtros</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ejemplo: gasto mensual</h3>
+        <div class="kpis" style="margin-bottom:14px">
+          <div class="kpi in"><small>Ingreso</small><strong>S/ 37,720</strong></div>
+          <div class="kpi eg"><small>Egreso</small><strong>S/ 29,835</strong></div>
+          <div class="kpi sv"><small>Ahorro</small><strong>S/ 7,885</strong></div>
+        </div>
+        <svg class="chart" id="line" viewBox="0 0 520 220" role="img" aria-label="Ingresos y egresos mensuales de enero a octubre de 2026"></svg>
+        <div class="legend"><span><i style="background:var(--ok)"></i>Ingresos</span><span><i style="background:var(--brand)"></i>Egresos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U5 -->
+  <section id="u5">
+    <div class="unit-head"><span class="num">5</span><h2>Power BI</h2></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Conceptos clave</h3>
+        <p>Power BI importa, transforma y relaciona datos para construir reportes. El flujo general es cargar la información, limpiarla en Power Query, preparar el modelo y diseñar las visualizaciones. Los segmentadores permiten explorar los resultados.</p>
+        <div class="label">Herramientas</div>
+        <ul class="chips"><li>Power BI Desktop</li><li>Power Query</li><li>Modelo de datos</li><li>Visualizaciones</li><li>Medidas DAX</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ejemplo de medida DAX</h3>
+<pre><code><span class="f">Total</span> = <span class="k">SUM</span>( Movimientos[Importe] )</code></pre>
+        <div class="out"><b>Resultado:</b> suma los importes de los movimientos y se muestra en una tarjeta.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U6 -->
+  <section id="u6">
+    <div class="unit-head"><span class="num">6</span><h2>Páginas web con IA y publicación en GitHub</h2></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Conceptos clave</h3>
+        <p>En la etapa final elaboré páginas sobre ahorro personal y control de ingresos y gastos, usando IA como apoyo para proponer y mejorar el código. HTML estructura el contenido, CSS define su presentación y GitHub guarda y comparte el proyecto; con GitHub Pages el sitio queda accesible mediante un enlace.</p>
+        <div class="label">Herramientas</div>
+        <ul class="chips"><li>HTML5</li><li>CSS</li><li>Asistencia de IA</li><li>GitHub</li><li>GitHub Pages</li></ul>
+      </div>
+      <div class="card">
+        <h3>Ejemplo de aplicación</h3>
+<pre><code>&lt;<span class="k">h1</span>&gt;Mi presupuesto&lt;/<span class="k">h1</span>&gt;
+&lt;<span class="k">p</span>&gt;Registro mis ingresos y gastos.&lt;/<span class="k">p</span>&gt;</code></pre>
+        <div class="out"><b>Resultado:</b> el contenido se complementa con estilos y componentes para mostrar resúmenes y gráficos (como esta misma página).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos">
+    <div class="eyebrow">Integración</div>
+    <h2>Proyectos de la unidad</h2>
+    <p class="lead">Dos trabajos que juntan lo aprendido: un tablero de finanzas personales en Excel y una presentación sobre PEPSI.</p>
+
+    <div class="card" style="margin-bottom:18px">
+      <h3>📒 Finanzas personales en Excel</h3>
+      <p>Libro con cuatro hojas (<i>Inicio, Movimientos, Configuración, Cálculos</i>) que registra ingresos, egresos y traslados, separa costos fijos y variables y muestra un tablero con el saldo disponible. Con los 10 meses registrados:</p>
+      <div class="kpis">
+        <div class="kpi in"><small>Ingreso</small><strong>S/ 37,720</strong></div>
+        <div class="kpi eg"><small>Egreso</small><strong>S/ 29,835</strong></div>
+        <div class="kpi sv"><small>Tasa de ahorro</small><strong>20.9 %</strong></div>
+        <div class="kpi"><small>Saldo disponible</small><strong>S/ 9,585</strong></div>
+      </div>
+      <p style="margin:14px 0 0;font-size:.9rem;color:var(--muted)">Costos fijos S/ 14,945 · variables S/ 14,890. Efectivo S/ 215 · Banco S/ 9,370.</p>
+      <p style="margin:12px 0 0"><a href="recursos/Tarea_FinanzasPersonales_S14s1_Analisis.xlsx">Descargar el Excel →</a></p>
+    </div>
+
+    <div class="card">
+      <h3>🥤 Presentación PEPSI</h3>
+      <p>Recorrido por la marca: quiénes son, evolución del logo, estrategia de marketing, comparación con la competencia y sostenibilidad (pep+). Toca una diapositiva para ampliarla.</p>
+      <div class="gallery">
+        <button data-src="assets/pepsi-2.jpg" aria-label="Ampliar portada"><img loading="lazy" src="assets/pepsi-2.jpg" alt="Portada de la presentación PEPSI"></button>
+        <button data-src="assets/pepsi-3.jpg" aria-label="Ampliar quiénes somos"><img loading="lazy" src="assets/pepsi-3.jpg" alt="Diapositiva ¿Quiénes somos?"></button>
+        <button data-src="assets/pepsi-4.jpg" aria-label="Ampliar evolución de marca"><img loading="lazy" src="assets/pepsi-4.jpg" alt="Evolución de marca y logo"></button>
+        <button data-src="assets/pepsi-5.jpg" aria-label="Ampliar estrategia"><img loading="lazy" src="assets/pepsi-5.jpg" alt="Estrategia de marketing"></button>
+        <button data-src="assets/pepsi-6.jpg" aria-label="Ampliar competencia"><img loading="lazy" src="assets/pepsi-6.jpg" alt="Pepsi vs. Coca-Cola"></button>
+        <button data-src="assets/pepsi-7.jpg" aria-label="Ampliar sostenibilidad"><img loading="lazy" src="assets/pepsi-7.jpg" alt="Sostenibilidad con impacto real"></button>
+      </div>
+      <p style="margin:14px 0 0"><a href="recursos/TA4_Presentacion_PEPSI.pptx">Descargar el PowerPoint →</a></p>
+    </div>
+  </section>
+
+  <!-- Conclusión -->
+  <section id="conclusion">
+    <div class="eyebrow">Para cerrar</div>
+    <h2>Conclusión personal</h2>
+    <div class="card">
+      <blockquote>Lo que más me sirvió del curso fue comprender cómo pasar de simples datos organizados a información útil para tomar decisiones. Python junto con Google Colab, aunque difíciles de adaptarme al comienzo, me ayudaron a familiarizarme con la lógica de programación; Excel, Looker Studio y Power BI me permitieron resumir y comunicar datos mediante gráficos y paneles. Crear una página web sobre ahorro personal me permitió integrar lo aprendido en un producto práctico y compartirlo mediante GitHub, además de elaborar una presentación de PEPSI en PowerPoint y en página web. Considero que estas herramientas pueden aplicarse tanto en proyectos académicos como en situaciones cotidianas e incluso en el entorno laboral, con distintas bases de datos.</blockquote>
+    </div>
+  </section>
+
+  <!-- Descargas -->
+  <section>
+    <div class="eyebrow">Material</div>
+    <h2>Descargas</h2>
+    <div class="dl">
+      <a href="Resumen_Curso_Torero_Miguel.pdf"><b>📄 Resumen en PDF</b><span>Carátula + 2 páginas, letra de 10 pt</span></a>
+      <a href="recursos/Tarea_FinanzasPersonales_S14s1_Analisis.xlsx"><b>📊 Excel de finanzas personales</b><span>Movimientos, categorías y tablero</span></a>
+      <a href="recursos/TA4_Presentacion_PEPSI.pptx"><b>🎞️ PowerPoint PEPSI</b><span>Presentación de la unidad final</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Miguel Angel Torero Condori · Análisis de Datos · UTP · 2026</div>
+</footer>
+
+<dialog id="dlg"><form method="dialog"><button>Cerrar ✕</button></form><img id="dlgimg" alt=""></dialog>
+
+<script>
+// Datos tomados de la hoja "Movimientos" del Excel de finanzas personales (ene–oct 2026)
+const gastos = [
+  ["Vivienda (alquiler)",9000],["Alimentación",7640],["Educación",2800],
+  ["Servicios (luz, agua, internet)",2245],["Transporte",2170],["Entretenimiento",1830],
+  ["Ropa y cuidado personal",1190],["Salud",1160],["Otros gastos",900],["Suscripciones y telefonía",900]
+];
+const meses = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct"];
+const ingresos = [3900,3800,3580,3600,3700,3800,3800,3800,3900,3840];
+const egresos  = [3025,3015,3225,2845,3075,2850,2870,2935,2995,3000];
+const fmt = n => n.toLocaleString("es-PE");
+
+// Barras
+const bars = document.getElementById("bars");
+const max = Math.max(...gastos.map(g=>g[1]));
+gastos.forEach(([n,v])=>{
+  const r = document.createElement("div"); r.className="bar-row";
+  r.innerHTML = `<span>${n}</span><div class="bar-track"><div class="bar-fill" data-w="${(v/max*100).toFixed(1)}"></div></div><span>S/ ${fmt(v)}</span>`;
+  bars.appendChild(r);
+});
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll(".bar-fill").forEach(b=>b.style.width=b.dataset.w+"%"); io.unobserve(e.target);} });
+},{threshold:.2});
+io.observe(bars);
+
+// Gráfico de líneas (SVG)
+(function(){
+  const svg = document.getElementById("line");
+  const W=520,H=220,L=44,R=12,T=14,B=28, min=2500, top=4100;
+  const x = i => L + i*(W-L-R)/(meses.length-1);
+  const y = v => T + (top-v)*(H-T-B)/(top-min);
+  let s = "";
+  for(let v=min; v<=top; v+=500){
+    s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/>`;
+    s += `<text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".6">${fmt(v)}</text>`;
+  }
+  meses.forEach((m,i)=>{ s += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity=".6">${m}</text>`; });
+  const path = a => a.map((v,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  s += `<path d="${path(ingresos)}" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s += `<path d="${path(egresos)}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  ingresos.forEach((v,i)=>{ s += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--ok)"><title>${meses[i]}: ingresos S/ ${fmt(v)}</title></circle>`; });
+  egresos.forEach((v,i)=>{ s += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--brand)"><title>${meses[i]}: egresos S/ ${fmt(v)}</title></circle>`; });
+  svg.style.color = getComputedStyle(document.body).color;
+  svg.innerHTML = s;
+})();
+
+// Galería
+const dlg = document.getElementById("dlg"), dimg = document.getElementById("dlgimg");
+document.querySelectorAll(".gallery button").forEach(b=>b.addEventListener("click",()=>{
+  dimg.src = b.dataset.src; dimg.alt = b.querySelector("img").alt; dlg.showModal();
+}));
+dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+
+// Menú activo
+const links=[...document.querySelectorAll("nav.top a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+addEventListener("scroll",()=>{
+  let cur=0; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<120) cur=i; });
+  links.forEach((a,i)=>a.classList.toggle("active",i===cur));
+},{passive:true});
+</script>
+</body>
+</html>
