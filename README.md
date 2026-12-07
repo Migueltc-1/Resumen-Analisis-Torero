@@ -20,9 +20,7 @@ La página web también muestra los proyectos de la unidad final (tablero de fin
 
 ## Presentación publicada
 
-🔗 **https://TU-USUARIO.github.io/resumen-curso-torero/**
-
-> Reemplaza `TU-USUARIO` por tu usuario de GitHub.
+🔗 **https://Migueltc-1.github.io/resumen-curso-torero/**
 
 ## Contenido del repositorio
 
