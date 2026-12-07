@@ -20,7 +20,7 @@ La página web también muestra los proyectos de la unidad final (tablero de fin
 
 ## Presentación publicada
 
-🔗 **https://Migueltc-1.github.io/resumen-curso-torero/**
+🔗 **https://migueltc-1.github.io/resumen-curso-torero/**
 
 ## Contenido del repositorio
 
@@ -28,5 +28,6 @@ La página web también muestra los proyectos de la unidad final (tablero de fin
 |---|---|
 | `index.html` | Página web (HTML5 + CSS + JS, sin dependencias externas) |
 | `Resumen_Curso_Torero_Miguel.pdf` | Resumen en PDF (carátula + 2 páginas, letra de 10 pt) |
-| `assets/` | Imágenes de las diapositivas de la presentación PEPSI |
-| `recursos/` | Excel de finanzas personales y PowerPoint de PEPSI |
+| `pepsi-2.jpg` a `pepsi-7.jpg` | Imágenes de las diapositivas de la presentación PEPSI |
+| `Tarea_FinanzasPersonales_S14s1_Analisis.xlsx` | Excel de finanzas personales |
+| `TA4_Presentacion_PEPSI.pptx` | Presentación de PEPSI en PowerPoint |
